@@ -7,12 +7,12 @@ using System.Threading.Tasks;
 
 namespace FlightFetch.Models
 {
-    internal class Aircraft
+    public class Aircraft
     {
         [JsonPropertyName("flight")]
         public required string Callsign { get; set; }
         [JsonPropertyName("r")]
-        public required string Registration { get; set; }
+        public string? Registration { get; set; }
         [JsonPropertyName("lat")]
         public required double Latitude { get; set; }
         [JsonPropertyName("lon")]

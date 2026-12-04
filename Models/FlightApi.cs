@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace FlightFetch.Models
 {
-    internal class FlightApi
+    public class FlightApi
     {
         public List<Aircraft>? ac {  get; set; }
     }
