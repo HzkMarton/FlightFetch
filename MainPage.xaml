@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FlightFetch.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="10">
+
+            <Label
+                Text="FlightFetch v1.0"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="Írja be a városát"
+                Style="{StaticResource SubHeadline}"
+                SemanticProperties.HeadingLevel="Level2"
+                SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
+            <Entry x:Name="CityTxt" Placeholder="Város" TextChanged="CityTxt_TextChanged"/>
+
+            <Button
+                x:Name="SearchBtn"
+                Text="Keresés" 
+                SemanticProperties.Hint="Megkeresi a városod fölött lévő repülőket"
+                Clicked="OnSearchClicked"
+                HorizontalOptions="Fill" 
+                IsEnabled="False"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
