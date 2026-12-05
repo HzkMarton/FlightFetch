@@ -64,10 +64,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="Resources\Images\" />
-	</ItemGroup>
-
-	<ItemGroup>
 	  <MauiXaml Update="PlanesPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

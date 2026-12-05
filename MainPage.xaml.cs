@@ -17,10 +17,19 @@ namespace FlightFetch
             HttpClient getData = new HttpClient();
             getData.DefaultRequestHeaders.Add("User-Agent", "FlightFetch");
             if (CityTxt.Text == "") return;
+            LoadingSpinner.IsVisible = true;
+            LoadingSpinner.IsRunning = true;
+            SearchBtn.IsEnabled = false;
+            SearchBtn.Text = " ";
+            await CityTxt.HideSoftInputAsync(CancellationToken.None);
             var citydata = await getData.GetFromJsonAsync<List<City>>($"https://nominatim.openstreetmap.org/search?q={CityTxt.Text}&format=json&limit=1");
             if (citydata.Count == 0 || citydata[0] == null) return;
             City chosen = citydata[0];
             var flightdata = await getData.GetFromJsonAsync<FlightApi>($"https://opendata.adsb.fi/api/v3/lat/{chosen.Latitude}/lon/{chosen.Longitude}/dist/50");
+            LoadingSpinner.IsVisible = false;
+            LoadingSpinner.IsRunning = false;
+            SearchBtn.IsEnabled = true;
+            SearchBtn.Text = "Keresés";
             await Shell.Current.GoToAsync("//PlanesPage");
             await Shell.Current.Navigation.PushAsync(new PlanesPage(flightdata.ac), false);
         }
