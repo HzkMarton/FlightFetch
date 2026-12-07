@@ -10,19 +10,19 @@ namespace FlightFetch.Models
     public class Aircraft
     {
         [JsonPropertyName("flight")]
-        public required string Callsign { get; set; }
+        public string Callsign { get; set; }
         [JsonPropertyName("r")]
         public string? Registration { get; set; }
         [JsonPropertyName("lat")]
-        public required double Latitude { get; set; }
+        public double Latitude { get; set; }
         [JsonPropertyName("lon")]
-        public required double Longitude { get; set; }
+        public double Longitude { get; set; }
         [JsonPropertyName("alt_baro")]
-        public required object Height { get; set; }
+        public object Height { get; set; }
         [JsonPropertyName("baro_rate")]
-        public required double Speed { get; set; }
+        public double Speed { get; set; }
         [JsonPropertyName("track")]
-        public required double Track { get; set; }
+        public double Track { get; set; }
 
     }
 }

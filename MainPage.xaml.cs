@@ -25,7 +25,7 @@ namespace FlightFetch
             var citydata = await getData.GetFromJsonAsync<List<City>>($"https://nominatim.openstreetmap.org/search?q={CityTxt.Text}&format=json&limit=1");
             if (citydata.Count == 0 || citydata[0] == null) return;
             City chosen = citydata[0];
-            var flightdata = await getData.GetFromJsonAsync<FlightApi>($"https://opendata.adsb.fi/api/v3/lat/{chosen.Latitude}/lon/{chosen.Longitude}/dist/50");
+            var flightdata = await getData.GetFromJsonAsync<FlightApi>($"https://opendata.adsb.fi/api/v3/lat/{chosen.Latitude}/lon/{chosen.Longitude}/dist/25");
             LoadingSpinner.IsVisible = false;
             LoadingSpinner.IsRunning = false;
             SearchBtn.IsEnabled = true;
