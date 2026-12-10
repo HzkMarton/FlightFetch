@@ -8,9 +8,11 @@ public partial class PlanesPage : ContentPage
 	{
         InitializeComponent();
     }
-	public PlanesPage(List<Aircraft> aircrafts)
+	public PlanesPage(List<Aircraft> aircrafts, City city)
 	{
 		InitializeComponent();
 		this.AircraftGrid.ItemsSource = aircrafts;
-	}
+		this.CityLB.Text = city.DisplayName;
+		this.HeaderLB.Text = $"{city.CityName} fölötti repülõk";
+    }
 }

@@ -5,10 +5,25 @@
              Title="PlanesPage">
     <VerticalStackLayout>
         <Label 
-            Text="Welcome to .NET MAUI!"
+            x:Name="HeaderLB"
+            Style="{StaticResource Header}"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
+        <Label 
+        x:Name="CityLB"
+        Style="{StaticResource SubHeader}"
+        VerticalOptions="Center" 
+        HorizontalOptions="Center" />
+        
         <CollectionView x:Name="AircraftGrid">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="*, *, *, *">
+                    <Label Grid.Column="0" Text="Hívójel"/>
+                    <Label Grid.Column="1" Text="Szélesség"/>
+                    <Label Grid.Column="2" Text="Hosszúság"/>
+                    <Label Grid.Column="3" Text="Magasság"/>
+                </Grid>
+            </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border>

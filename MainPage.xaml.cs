@@ -31,7 +31,7 @@ namespace FlightFetch
             SearchBtn.IsEnabled = true;
             SearchBtn.Text = "Keresés";
             await Shell.Current.GoToAsync("//PlanesPage");
-            await Shell.Current.Navigation.PushAsync(new PlanesPage(flightdata.ac), false);
+            await Shell.Current.Navigation.PushAsync(new PlanesPage(flightdata.ac, chosen), false);
         }
 
         private void CityTxt_TextChanged(object sender, TextChangedEventArgs e)

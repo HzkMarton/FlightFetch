@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace FlightFetch.Models
 {
-    internal class City
+    public class City
     {
         [JsonPropertyName("name")]
         public string? CityName { get; set; }

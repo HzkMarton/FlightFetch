@@ -15,6 +15,7 @@
         <ShellContent Title="Repülők"
                       ContentTemplate="{DataTemplate local:PlanesPage}"
                       Route="PlanesPage" />
+        
     </TabBar>
 
 </Shell>
