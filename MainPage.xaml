@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="FlightFetch.MainPage" BackgroundImageSource="planebg.jpg">
+             x:Class="FlightFetch.MainPage" BackgroundImageSource="{OnIdiom Phone='bgmobile.jpeg', Desktop='planebg.jpg', Default='planebg.jpg'}">
 
     <ScrollView>
         <VerticalStackLayout
@@ -16,10 +16,20 @@
                     Text="Írja be a keresett várost!"
                     SemanticProperties.HeadingLevel="Level2"
                     Style="{StaticResource SubHeader}"/>
-            <Border >
-                <Entry x:Name="CityTxt" Placeholder="Város" Completed="OnSearchClicked" TextChanged="CityTxt_TextChanged"/>
+            <Border Stroke="#CBD5E1"
+        StrokeThickness="1"
+        BackgroundColor="White"
+        Padding="12,0"
+        HeightRequest="48"
+        MaximumWidthRequest="{OnIdiom Phone='250', Desktop='300'}"
+        Margin="0,0,0,12">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+
+                <Entry x:Name="CityTxt" Completed="OnSearchClicked" TextChanged="CityTxt_TextChanged" Placeholder="Pl. Szombathely" />
             </Border>
-                <Grid>
+            <Grid>
                 <Button x:Name="SearchBtn" Text="Keresés" SemanticProperties.Hint="Megkeresi a városod fölött lévő repülőket" Clicked="OnSearchClicked" HorizontalOptions="Fill" IsEnabled="False"/>
                 <ActivityIndicator x:Name="LoadingSpinner"
                                    IsRunning="False"
@@ -31,6 +41,7 @@
                                    VerticalOptions="Center">
                 </ActivityIndicator>
             </Grid>
+            <Label Text="Használt szolgáltatások: openstreetmap.org, opendata.adsb.fi" HorizontalTextAlignment="Center" VerticalTextAlignment="End"></Label>
         </VerticalStackLayout>
     </ScrollView>
 

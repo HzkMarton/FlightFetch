@@ -1,8 +1,14 @@
+using FlightFetch.Models;
+
 namespace FlightFetch;
 
-public partial class Plane : ContentPage
+public partial class PlanePage : ContentPage
 {
-	public Plane()
+	public PlanePage()
+	{
+		InitializeComponent();
+	}
+	public PlanePage(Aircraft aircraft)
 	{
 		InitializeComponent();
 	}

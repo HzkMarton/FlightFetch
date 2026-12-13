@@ -1,12 +1,43 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="FlightFetch.Plane"
-             Title="Plane">
+             x:Class="FlightFetch.PlanePage"
+             Title="Plane" BackgroundImageSource="{OnIdiom Phone='bgmobile.jpeg', Desktop='planebg.jpg', Default='planebg.jpg'}">
     <VerticalStackLayout>
         <Label 
-            Text="Welcome to .NET MAUI!"
+            Text="A repülő adatai"
             VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+            HorizontalOptions="Center" Style="{StaticResource Header}"/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+                <RowDefinition></RowDefinition>
+            </Grid.RowDefinitions>
+            <Label Text="Hívójel"></Label>
+            <Label Text="{Binding Callsign}" Grid.Column="1"></Label>
+            <Label Text="Lajstromjel" Grid.Row="1"></Label>
+            <Label Text="{Binding Registration}" Grid.Column="1" Grid.Row="1"></Label>
+            <Label Text="Szélesség (°)" Grid.Row="2"></Label>
+            <Label Text="{Binding Latitude}" Grid.Column="1" Grid.Row="2"></Label>
+            <Label Text="Hosszúság (°)" Grid.Row="3"></Label>
+            <Label Text="{Binding Longitude}" Grid.Column="1" Grid.Row="3"></Label>
+            <Label Text="Magasság (ft)" Grid.Row="4"></Label>
+            <Label Text="{Binding Height}" Grid.Column="1" Grid.Row="4"></Label>
+            <Label Text="Emelkedési/süllyedési sebesség" Grid.Row="5"></Label>
+            <Label Text="{Binding Speed}" Grid.Column="1" Grid.Row="5"></Label>
+            <Label Text="Haladási irány (0°-359°)" Grid.Row="6"></Label>
+            <Label Text="{Binding Track}" Grid.Column="1" Grid.Row="6"></Label>
+        </Grid>
+        
+        
     </VerticalStackLayout>
 </ContentPage>

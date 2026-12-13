@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="FlightFetch.PlanesPage"
-             Title="PlanesPage">
+             Title="PlanesPage" BackgroundImageSource="{OnIdiom Phone='bgmobile.jpeg', Desktop='planebg.jpg', Default='planebg.jpg'}">
     <VerticalStackLayout>
         <Label 
             x:Name="HeaderLB"
@@ -15,7 +15,7 @@
         VerticalOptions="Center" 
         HorizontalOptions="Center" />
         
-        <CollectionView x:Name="AircraftGrid">
+        <CollectionView x:Name="AircraftGrid" SelectionMode="Single" SelectionChanged="AircraftGrid_SelectionChanged">
             <CollectionView.Header>
                 <Grid ColumnDefinitions="*, *, *, *">
                     <Label Grid.Column="0" Text="Hívójel"/>
@@ -26,7 +26,7 @@
             </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Border>
+                    <Border StrokeThickness="0">
                         <Grid ColumnDefinitions="*, *, *, *">
                             <Label Grid.Column="0" Text="{Binding Callsign}"/>
                             <Label Grid.Column="1" Text="{Binding Latitude}"/>

@@ -21,6 +21,24 @@
         <Setter Property="TextColor" Value="{StaticResource PrimaryWhite}"></Setter>
         <Setter Property="MaximumWidthRequest" Value="{OnIdiom Phone='250', Desktop='300'}"></Setter>
         <Setter Property="MinimumHeightRequest" Value="25"></Setter>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+            <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor" Value="{StaticResource SecondaryBlue}" />
+                        <Setter Property="TextColor" Value="White" />
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                    <VisualState.Setters>
+                        <Setter Property="BackgroundColor" Value="#CBD5E1" />
+                        <Setter Property="TextColor" Value="#64748B" />
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
     <Style TargetType="VerticalStackLayout" x:Key="MainMenu">
         <Setter Property="WidthRequest" Value="{OnIdiom Phone='300', Desktop='400'}"></Setter>
@@ -28,11 +46,11 @@
         <Setter Property="BackgroundColor" Value="{StaticResource BackgroundWhite}"></Setter>
     </Style>
     <Style TargetType="Entry">
-        <Setter Property="TextColor" Value="{StaticResource TextColor}"></Setter>
-        <Setter Property="BackgroundColor" Value="White"></Setter>
-        <Setter Property="PlaceholderColor" Value="SlateGray"></Setter>
-        <Setter Property="MaximumWidthRequest" Value="{OnIdiom Phone='250', Desktop='300'}"></Setter>
-        <Setter Property="Margin" Value="0, 0, 0, 10"></Setter>
+        <Setter Property="TextColor" Value="{StaticResource TextColor}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="PlaceholderColor" Value="#94A3B8" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="VerticalOptions" Value="Center" />
         <Setter Property="ClearButtonVisibility" Value="WhileEditing" />
     </Style>
 </ResourceDictionary>

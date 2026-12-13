@@ -6,6 +6,7 @@
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(PlanesPage), typeof(PlanesPage));
+            Routing.RegisterRoute(nameof(PlanePage), typeof(PlanePage));
         }
     }
 }

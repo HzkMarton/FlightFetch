@@ -6,16 +6,9 @@
     xmlns:local="clr-namespace:FlightFetch"
     Title="FlightFetch"
     Shell.NavBarIsVisible="False">
-
-    <TabBar>
-        <ShellContent Title="Főoldal"
-                      ContentTemplate="{DataTemplate local:MainPage}"
-                      Route="MainPage" />
-
-        <ShellContent Title="Repülők"
-                      ContentTemplate="{DataTemplate local:PlanesPage}"
-                      Route="PlanesPage" />
-        
-    </TabBar>
+    <ShellContent Title="Főoldal"
+          ContentTemplate="{DataTemplate local:MainPage}"
+          Route="MainPage" />
+    
 
 </Shell>

@@ -15,4 +15,15 @@ public partial class PlanesPage : ContentPage
 		this.CityLB.Text = city.DisplayName;
 		this.HeaderLB.Text = $"{city.CityName} fölötti repülõk";
     }
+
+    private async void AircraftGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (sender is CollectionView view)
+        {
+            //await Shell.Current.GoToAsync("//PlanePage");
+            PlanePage plane = new PlanePage();
+            plane.BindingContext = view.SelectedItem;
+            await Shell.Current.Navigation.PushAsync(plane, false);
+        }
+    }
 }
