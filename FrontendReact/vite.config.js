@@ -8,4 +8,16 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: {
+      '/adsb': {
+        target: 'https://opendata.adsb.fi',
+        changeOrigin: true,
+        headers: {
+          'User-Agent': 'FlightFetch'
+        },
+        rewrite: (path) => path.replace(/^\/adsb/, '')
+      }
+    }
+  }
 })
