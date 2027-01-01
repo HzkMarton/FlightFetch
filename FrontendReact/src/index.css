@@ -1,0 +1,18 @@
+:root {
+  --petrolblue: #164e63;
+  --bg-primary: #F8F9FA;
+  --darkred: #b91c1c;
+  --lightgray: #E5E5E5;
+}
+*{
+  font-family: "Instrument Sans", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  src: url("assets/fonts/InstrumentSansVariable.ttf");
+}
